@@ -7,7 +7,7 @@ WORKDIR /app
 # Install dependencies before copying your code to maximize build cache reuse.
 # No network access at runtime, so all dependencies must be installed here.
 COPY requirements.R ./
-RUN Rscript requirements.R
+RUN Rscript -e "options(warn = 2); source('requirements.R')"
 
 # Copy each file individually to take advantage of Docker's layer cache.
 COPY run_model.R ./
