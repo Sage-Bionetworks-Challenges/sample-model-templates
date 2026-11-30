@@ -14,7 +14,7 @@ WORKDIR /app
 # Install dependencies before copying your code to maximize build cache reuse.
 # No network access at runtime, so all dependencies must be installed here.
 # Run `uv lock` locally to generate/update uv.lock before building.
-COPY pyproject.toml uv.lock .
+COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-cache
 
 # Final image: only the app and its dependencies, without build tools like uv.
@@ -23,7 +23,7 @@ WORKDIR /app
 COPY --from=builder /app/.venv .venv
 
 # Copy each file individually to take advantage of Docker's layer cache.
-COPY run_model.py .
+COPY run_model.py ./
 
 # Set the main command of the image.
 # Use exec form so signals (e.g. timeouts) reach the process directly.
